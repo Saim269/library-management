@@ -630,7 +630,92 @@ body {
         MOBILE
 ========================= */
 
+/* =========================
+        OTHER BOOKS GRID
+========================= */
 
+.other-books-wrapper {
+
+    margin-top:50px;
+    margin-bottom:50px;
+
+}
+
+
+.other-books-wrapper h2 {
+
+    font-weight:bold;
+    margin-bottom:30px;
+
+}
+
+
+.other-books-row {
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:30px;
+
+}
+
+
+.other-book-card {
+
+    background:white;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    text-align:center;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+    transition:.3s;
+
+}
+
+
+.other-book-card:hover {
+
+    transform:translateY(-5px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+}
+
+
+.other-book-img {
+
+    width:150px;
+
+    height:220px;
+
+    object-fit:contain;
+
+    border-radius:8px;
+
+}
+
+
+.other-book-card h4 {
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    margin-top:15px;
+
+}
+
+
+.other-book-card p {
+
+    color:gray;
+
+}
 @media(max-width:768px){
 
 
@@ -695,6 +780,32 @@ body {
     width:220px;
 
     height:300px;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .other-books-row{
+
+        grid-template-columns:repeat(3,1fr);
+
+    }
+
+}
+
+
+
+@media(max-width:600px){
+
+    .other-books-row{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
 
 }
 

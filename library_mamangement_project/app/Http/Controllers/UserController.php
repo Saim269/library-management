@@ -23,12 +23,13 @@ class UserController extends Controller
         $req->session()->put('user', $user);
 
         return redirect('/');
-        
     }
-    public function logout(Request $request)
-{
-    $request->session()->forget('user');
 
-    return redirect('/login');
-}
+
+    public function logout(Request $request)
+    {
+        $request->session()->forget('user');
+
+        return redirect('/login');
+    }
 }

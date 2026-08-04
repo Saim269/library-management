@@ -126,62 +126,163 @@ search
 
     <!-- Trending Products -->
 
-    <div class="trending-wrapper">
+    <!-- TRENDING BOOKS -->
 
-        <h2>Trending Products</h2>
+<div class="trending-wrapper">
 
-
-        <div class="trending-row">
-
-
-            @foreach($products as $item)
+<h2>🔥 Trending Books</h2>
 
 
-            <div class="trending-item">
+<div class="trending-row">
 
 
-                <div class="thumbnail">
+@php
 
+$trending = [
+'Atomic Habits',
+'The Alchemist',
+'Peer-e-Kamil',
+'The Psychology of Money',
+'Namal'
+];
 
-                    <a href="/detail/{{$item->id}}">
-
-
-                        <img class="trending-img"
-                             src="{{ asset('images/'.$item->gallery) }}"
-                             alt="{{ $item->title }}">
-
-
-                    </a>
+@endphp
 
 
 
-                    <div class="caption">
+@foreach($products as $item)
 
 
-                        <h4>{{ $item->title }}</h4>
+@if(in_array($item->title,$trending))
 
 
-                        <p>{{ $item->author }}</p>
+<div class="trending-item">
 
 
-                    </div>
+<div class="thumbnail">
 
 
-                </div>
+<a href="/detail/{{$item->id}}">
 
 
-            </div>
+<img class="trending-img"
+src="{{ asset('images/'.$item->gallery) }}"
+alt="{{ $item->title }}">
 
 
-            @endforeach
+</a>
 
 
-        </div>
+
+<div class="caption">
 
 
-    </div>
+<h4>
+{{ $item->title }}
+</h4>
 
 
+<p>
+{{ $item->author }}
+</p>
+
+
+<p>
+{{ $item->genre }}
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+@endif
+
+
+@endforeach
+
+
+</div>
+
+</div>
+<!-- OTHER BOOKS -->
+
+<div class="container other-books">
+
+<h2>📚 Other Books</h2>
+
+
+<div class="other-books-row">
+
+
+@foreach($products as $item)
+
+@if(!in_array($item->title,$trending))
+
+
+<div class="other-book-card">
+
+
+<a href="/detail/{{$item->id}}">
+
+
+<img class="other-book-img"
+src="{{ asset('images/'.$item->gallery) }}"
+alt="{{ $item->title }}">
+
+
+</a>
+
+
+
+<div class="caption">
+
+
+<h4>
+{{ $item->title }}
+</h4>
+
+
+<p>
+{{ $item->author }}
+</p>
+
+
+<p>
+{{ $item->price }}
+</p>
+
+
+
+<a href="/detail/{{$item->id}}" 
+class="btn btn-warning btn-sm">
+
+View
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+@endif
+
+
+@endforeach
+
+
+</div>
+
+
+</div>
 </div>
 
 
